@@ -1,0 +1,599 @@
+/* Collaboration Section - Premium Black Theme */
+
+/*
+ * Performance Optimizations Applied:
+ * - Hardware acceleration via transform3d() and translate3d()
+ * - GPU layer promotion with will-change property
+ * - Backface visibility hidden to prevent flickering
+ * - Optimized keyframe animations for 60fps performance
+ * - Comprehensive prefers-reduced-motion support
+ * - Efficient CSS transforms for responsive scaling
+ */
+
+.collaboration-section {
+  position: relative;
+  height: 100vh;
+  background: #000000;
+  color: #ffffff;
+  padding: clamp(20px, 3vw, 40px) 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.collaboration-container {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 3vw, 1.5rem);
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+/* Header Section */
+.collaboration-header {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 800ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collaboration-header.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collaboration-heading {
+  margin: 0;
+  font-family: "EB Garamond", "Georgia", serif;
+  font-weight: 700;
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #46E6E6;
+  text-shadow: 0 0 20px rgba(70, 230, 230, 0.4);
+  position: relative;
+  display: inline-block;
+}
+
+/* Sleek underline animation */
+.collaboration-heading::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(70, 230, 230, 0.8) 20%, 
+    rgba(70, 230, 230, 1) 50%, 
+    rgba(70, 230, 230, 0.8) 80%, 
+    transparent 100%);
+  transform: translateX(-50%);
+  transition: width 1200ms cubic-bezier(0.4, 0, 0.2, 1) 600ms;
+  box-shadow: 0 0 8px rgba(70, 230, 230, 0.4);
+}
+
+.collaboration-header.animate-in .collaboration-heading::after {
+  width: 120%;
+}
+
+/* Sliding Tracks Container - Stacked at top */
+.collaboration-slides {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.5vw, 12px);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 800ms cubic-bezier(0.4, 0, 0.2, 1) 200ms;
+  flex: 1;
+}
+
+.collaboration-slides.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Infinite Scrolling Track Styles */
+.collaboration-infinite-track {
+  overflow: hidden;
+  position: relative;
+  height: clamp(120px, 12vw, 140px);
+  width: 100%;
+  /* Add mask for smooth edge fade */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.collaboration-infinite-container {
+  display: flex;
+  width: 200%; /* Double width to accommodate duplicated content */
+  height: 100%;
+  align-items: center;
+  will-change: transform;
+  /* Force hardware acceleration for optimal performance */
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+
+.collaboration-infinite-container.forward {
+  animation: scroll-forward var(--animation-duration, 30s) linear infinite;
+}
+
+.collaboration-infinite-container.reverse {
+  animation: scroll-reverse var(--animation-duration, 30s) linear infinite;
+}
+
+.collaboration-infinite-container.paused {
+  animation-play-state: paused;
+}
+
+.collaboration-infinite-image {
+  height: 100%;
+  width: 50%; /* Each image takes half the container width */
+  object-fit: contain;
+  /* Scale to show approximately 8 logos at a time */
+  transform: scale3d(1.1, 1.1, 1);
+  border-radius: 12px;
+  background: radial-gradient(120% 120% at 30% 0%, rgba(70,230,230,0.06) 0%, rgba(0,0,0,0) 45%);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,0.45),
+    inset 0 0 0.5px rgba(255,255,255,0.12);
+  filter: saturate(1.05) contrast(1.05) brightness(1.1);
+  transition: transform 300ms ease, box-shadow 300ms ease, filter 300ms ease;
+  flex-shrink: 0;
+  /* Performance optimizations */
+  will-change: transform, filter;
+  backface-visibility: hidden;
+}
+
+.collaboration-infinite-image:hover {
+  transform: scale3d(1.15, 1.15, 1) translate3d(0, -1px, 0);
+  box-shadow:
+    0 14px 36px rgba(0,0,0,0.55),
+    0 0 24px rgba(70,230,230,0.18);
+  filter: saturate(1.12) contrast(1.08) brightness(1.2);
+}
+
+/* Keyframe animations for infinite scrolling - Optimized for 60fps performance */
+@keyframes scroll-forward {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes scroll-reverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Legacy styles for backward compatibility */
+.collaboration-track {
+  overflow: hidden;
+  position: relative;
+  height: clamp(120px, 12vw, 140px);
+  width: 100%;
+}
+
+.collaboration-slider {
+  display: flex;
+  gap: clamp(16px, 3vw, 24px);
+  height: 100%;
+  will-change: transform;
+  padding: 0 clamp(16px, 3vw, 24px);
+  align-items: center;
+}
+
+.collaboration-slide {
+  flex-shrink: 0;
+  width: clamp(300px, 30vw, 400px);
+  height: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.collaboration-image {
+  width: 100%;
+  height: clamp(100px, 10vw, 120px);
+  object-fit: contain;
+  border-radius: 8px;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+  filter: brightness(1.1);
+}
+
+.collaboration-slide:hover .collaboration-image {
+  transform: translateY(-2px) scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* Bottom Section - Left description, Right button */
+.collaboration-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: auto;
+  padding-top: clamp(1rem, 2vw, 1.5rem);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 800ms cubic-bezier(0.4, 0, 0.2, 1) 400ms;
+}
+
+.collaboration-bottom.animate-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collaboration-description {
+  flex: 1;
+  max-width: clamp(400px, 60vw, 600px);
+  padding: clamp(16px, 3vw, 24px);
+  display: flex;
+  align-items: center;
+}
+
+.collaboration-description p {
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-weight: 400;
+  font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.01em;
+  text-align: left;
+  background: linear-gradient(135deg, 
+    rgba(0, 0, 0, 0.4) 0%,
+    rgba(0, 40, 40, 0.6) 25%,
+    rgba(0, 60, 60, 0.7) 50%,
+    rgba(0, 40, 40, 0.6) 75%,
+    rgba(0, 0, 0, 0.4) 100%);
+  padding: clamp(20px, 3vw, 28px);
+  border-radius: 16px;
+  border: 1px solid rgba(70, 230, 230, 0.15);
+  box-shadow: 
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(70, 230, 230, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle animated overlay for the paragraph */
+.collaboration-description p::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(70, 230, 230, 0.05) 50%, 
+    transparent 100%);
+  transition: left 2000ms cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.collaboration-bottom.animate-in .collaboration-description p::before {
+  left: 100%;
+}
+
+.collaboration-button-container {
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: clamp(-10px, -1vw, -5px);
+}
+
+.collaborate-btn {
+  background: linear-gradient(135deg, 
+    rgba(70, 230, 230, 0.9) 0%, 
+    rgba(34, 211, 238, 0.95) 50%, 
+    rgba(70, 230, 230, 0.9) 100%);
+  color: #000000;
+  border: none;
+  padding: clamp(10px, 2vw, 14px) clamp(20px, 3vw, 28px);
+  border-radius: 50px;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(70, 230, 230, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(70, 230, 230, 0.3);
+  white-space: nowrap;
+  /* Performance optimizations */
+  will-change: transform, box-shadow;
+  backface-visibility: hidden;
+}
+
+.collaborate-btn:hover {
+  transform: translate3d(0, -2px, 0) scale3d(1.02, 1.02, 1);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(70, 230, 230, 0.4);
+  background: linear-gradient(135deg, 
+    rgba(70, 230, 230, 1) 0%, 
+    rgba(34, 211, 238, 1) 50%, 
+    rgba(70, 230, 230, 1) 100%);
+}
+
+.collaborate-btn:focus {
+  outline: 2px solid rgba(70, 230, 230, 0.6);
+  outline-offset: 2px;
+}
+
+.collaborate-btn:active {
+  transform: translate3d(0, -1px, 0) scale3d(1.01, 1.01, 1);
+}
+
+/* Responsive Design for 8-Logo Layout */
+
+/* Large Desktop (1200px+) - Full 8 logos visible */
+@media (min-width: 1200px) {
+  .collaboration-infinite-image {
+    transform: scale3d(1.1, 1.1, 1);
+  }
+}
+
+/* Desktop/Laptop (1024px - 1199px) - 8 logos with slight adjustment */
+@media (max-width: 1199px) and (min-width: 1024px) {
+  .collaboration-section {
+    padding: clamp(16px, 2vw, 32px) 0;
+  }
+  
+  .collaboration-infinite-image {
+    transform: scale3d(1.05, 1.05, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(110px, 11vw, 130px);
+  }
+}
+
+/* Tablet Landscape (768px - 1023px) - 6-7 logos visible */
+@media (max-width: 1023px) and (min-width: 768px) {
+  .collaboration-section {
+    padding: clamp(16px, 2vw, 24px) 0;
+  }
+  
+  .collaboration-infinite-image {
+    transform: scale3d(0.95, 0.95, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(100px, 10vw, 120px);
+  }
+  
+  .collaboration-slides {
+    gap: clamp(6px, 1.2vw, 10px);
+  }
+  
+  .collaboration-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  
+  .collaboration-description {
+    max-width: 100%;
+  }
+  
+  .collaboration-description p {
+    text-align: center;
+    font-size: clamp(0.75rem, 1.6vw, 0.85rem);
+    padding: clamp(16px, 2.5vw, 24px);
+  }
+  
+  .collaboration-button-container {
+    margin-top: clamp(-8px, -0.8vw, -4px);
+  }
+}
+
+/* Tablet Portrait (600px - 767px) - 5-6 logos visible */
+@media (max-width: 767px) and (min-width: 600px) {
+  .collaboration-infinite-image {
+    transform: scale3d(0.85, 0.85, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(90px, 9vw, 110px);
+  }
+  
+  .collaboration-slides {
+    gap: clamp(6px, 1vw, 8px);
+  }
+  
+  .collaboration-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 1.5rem);
+  }
+  
+  .collaboration-description {
+    max-width: 100%;
+  }
+  
+  .collaboration-description p {
+    text-align: center;
+    font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+    padding: clamp(14px, 2vw, 20px);
+  }
+  
+  .collaboration-button-container {
+    margin-top: clamp(-6px, -0.6vw, -3px);
+  }
+}
+
+/* Mobile Landscape (480px - 599px) - 4-5 logos visible */
+@media (max-width: 599px) and (min-width: 480px) {
+  .collaboration-infinite-image {
+    transform: scale3d(0.75, 0.75, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(80px, 8vw, 100px);
+  }
+  
+  .collaboration-slides {
+    gap: clamp(5px, 1vw, 7px);
+  }
+  
+  .collaboration-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.8rem, 1.5vw, 1.2rem);
+  }
+  
+  .collaboration-description p {
+    text-align: center;
+    font-size: clamp(0.65rem, 1.8vw, 0.75rem);
+    line-height: 1.4;
+    padding: clamp(12px, 1.8vw, 18px);
+  }
+  
+  .collaboration-button-container {
+    margin-top: clamp(-4px, -0.4vw, -2px);
+  }
+  
+  /* Adjust mask for smaller screens */
+  .collaboration-infinite-track {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+
+/* Mobile Portrait (320px - 479px) - 3-4 logos visible */
+@media (max-width: 479px) {
+  .collaboration-infinite-image {
+    transform: scale3d(0.65, 0.65, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(70px, 7vw, 90px);
+  }
+  
+  .collaboration-slides {
+    gap: clamp(4px, 0.8vw, 6px);
+  }
+  
+  .collaboration-description p {
+    font-size: clamp(0.6rem, 1.8vw, 0.7rem);
+    line-height: 1.4;
+    padding: clamp(10px, 1.5vw, 16px);
+  }
+  
+  .collaboration-heading {
+    font-size: clamp(28px, 4.5vw, 40px);
+  }
+  
+  /* More aggressive mask for very small screens */
+  .collaboration-infinite-track {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  }
+}
+
+/* Extra Small Mobile (below 320px) - Minimum viable layout */
+@media (max-width: 319px) {
+  .collaboration-infinite-image {
+    transform: scale3d(0.6, 0.6, 1);
+  }
+  
+  .collaboration-infinite-track {
+    height: clamp(60px, 6vw, 80px);
+  }
+  
+  .collaboration-container {
+    width: 95vw;
+  }
+  
+  .collaboration-description p {
+    font-size: 0.6rem;
+    line-height: 1.3;
+    padding: clamp(8px, 1.2vw, 14px);
+  }
+  
+  .collaborate-btn {
+    padding: clamp(8px, 1.5vw, 12px) clamp(16px, 2.5vw, 20px);
+    font-size: clamp(0.7rem, 1.3vw, 0.8rem);
+  }
+}
+
+/* Reduced Motion Support - Enhanced accessibility */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable all animations and transitions */
+  .collaboration-header,
+  .collaboration-slides,
+  .collaboration-bottom,
+  .collaboration-image,
+  .collaboration-infinite-image,
+  .collaboration-infinite-container,
+  .collaborate-btn,
+  .collaboration-heading::after,
+  .collaboration-description p::before {
+    transition: none !important;
+    animation: none !important;
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+  
+  /* Ensure content is immediately visible */
+  .collaboration-header,
+  .collaboration-slides,
+  .collaboration-bottom {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  
+  /* Show underline immediately without animation */
+  .collaboration-heading::after {
+    width: 120% !important;
+  }
+  
+  /* Disable gradient overlay animation */
+  .collaboration-description p::before {
+    display: none !important;
+  }
+  
+  /* Disable hover transforms */
+  .collaboration-slide:hover .collaboration-image,
+  .collaboration-infinite-image:hover,
+  .collaborate-btn:hover {
+    transform: none !important;
+  }
+  
+  /* Stop infinite scrolling animation */
+  .collaboration-infinite-container {
+    transform: none !important;
+    will-change: auto !important;
+  }
+  
+  .collaboration-infinite-container.forward,
+  .collaboration-infinite-container.reverse {
+    animation: none !important;
+  }
+  
+  /* Remove performance optimizations that aren't needed without animation */
+  .collaboration-infinite-image {
+    will-change: auto !important;
+  }
+}

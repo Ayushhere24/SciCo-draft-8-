@@ -1,0 +1,181 @@
+.brand-scroller {
+  display: grid;
+  gap: clamp(18px, 2.5vw, 28px);
+  padding: clamp(8px, 2vw, 16px) 0;
+  background: transparent;
+}
+
+.bs-lane {
+  position: relative;
+  overflow: hidden;
+  height: clamp(100px, 12vw, 140px);
+  /* Increased height for better visibility */
+}
+
+/* Continuous scrolling specific styles */
+.bs-continuous {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+
+.bs-continuous-container {
+  display: flex;
+  width: 200%;
+  /* Double width to accommodate duplicate */
+  height: 100%;
+  will-change: transform;
+  animation: bs-continuous-scroll var(--bs-animation-duration, 40s) linear infinite;
+  animation-play-state: var(--bs-animation-play-state, running);
+  transform: translateZ(0);
+  /* Force GPU acceleration */
+  backface-visibility: hidden;
+  /* Optimize rendering */
+}
+
+.bs-reverse .bs-continuous-container {
+  animation-direction: reverse;
+}
+
+.bs-continuous-item {
+  flex: 0 0 50%;
+  /* Each item takes half the container width */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Continuous scrolling keyframes with GPU acceleration */
+@keyframes bs-continuous-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+    /* Move by half width to reset seamlessly */
+  }
+}
+
+.bs-logo-strip {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  /* Dynamic scale will be applied via inline styles */
+  border-radius: 12px;
+  border: 1px solid rgba(70, 230, 230, 0.18);
+  background: radial-gradient(120% 120% at 30% 0%, rgba(70, 230, 230, 0.06) 0%, rgba(0, 0, 0, 0) 45%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12);
+  filter: saturate(1.05) contrast(1.05);
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 300ms cubic-bezier(0.4, 0, 0.2, 1),
+    filter 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  transform: translateZ(0);
+  /* Force GPU acceleration */
+}
+
+.bs-logo-strip:hover {
+  /* Hover effect will be handled by inline styles to work with dynamic scaling */
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(70, 230, 230, 0.18);
+  filter: saturate(1.12) contrast(1.08);
+}
+
+/* Legacy styles for backward compatibility */
+.bs-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.bs-track {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bs-gap, 28px);
+  will-change: transform;
+  animation: bs-scroll var(--bs-duration, 28s) linear infinite;
+}
+
+.bs-reverse .bs-track {
+  animation-direction: reverse;
+}
+
+@keyframes bs-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.bs-item {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  min-width: max-content;
+}
+
+.bs-logo {
+  height: clamp(64px, 9vw, 120px);
+  width: auto;
+  object-fit: contain;
+  border-radius: 18px;
+  border: 1px solid rgba(70, 230, 230, 0.18);
+  background: radial-gradient(120% 120% at 30% 0%, rgba(70, 230, 230, 0.06) 0%, rgba(0, 0, 0, 0) 45%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.45),
+    inset 0 0 0.5px rgba(255, 255, 255, 0.12);
+  filter: saturate(1.05) contrast(1.05);
+  transition: transform 300ms ease, box-shadow 300ms ease, filter 300ms ease;
+}
+
+.bs-logo:hover {
+  transform: translateY(-2px) scale(1.01);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba(70, 230, 230, 0.18);
+  filter: saturate(1.12) contrast(1.08);
+}
+
+/* Responsive adjustments for 8-logo display */
+@media (max-width: 767px) {
+  .bs-lane {
+    height: clamp(80px, 10vw, 120px);
+  }
+
+  .brand-scroller {
+    gap: clamp(12px, 2vw, 20px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .bs-lane {
+    height: clamp(90px, 11vw, 130px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .bs-lane {
+    height: clamp(100px, 12vw, 140px);
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .bs-continuous-container {
+    animation: none;
+  }
+
+  .bs-track {
+    animation: none;
+  }
+
+  .bs-logo-strip {
+    transition: none;
+  }
+}
