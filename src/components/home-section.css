@@ -146,8 +146,8 @@
 }
 
 .carousel-item img {
-  width: clamp(140px, 20vw, 280px);
-  height: clamp(88px, 14vw, 160px);
+  width: clamp(180px, 24vw, 350px);
+  height: clamp(112px, 18vw, 200px);
   object-fit: cover;
   border-radius: 14px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);

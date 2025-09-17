@@ -34,7 +34,7 @@ const TalksSection: React.FC<TalksSectionProps> = ({ className = '' }) => {
 
     let animationId: number;
     let startTime: number;
-    const duration = 20000; // 20 seconds per cycle - much slower
+    const duration = 35000; // 35 seconds per cycle - slower scroll
     const slideWidth = 400; // Width including gap
     const totalWidth = slideWidth * podcastImages.length;
 

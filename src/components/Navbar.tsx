@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./navbar.css";
 
 export type NavbarProps = {
@@ -6,8 +6,17 @@ export type NavbarProps = {
 };
 
 const Navbar: React.FC<NavbarProps> = ({ className }) => {
+  const [atCollaboration, setAtCollaboration] = useState(false);
+
+  useEffect(() => {
+    const update = () => setAtCollaboration(window.location.hash === '#collaboration');
+    update();
+    window.addEventListener('hashchange', update);
+    return () => window.removeEventListener('hashchange', update);
+  }, []);
   const handleSmoothScroll = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
+    setAtCollaboration(targetId === 'collaboration');
     const target = document.getElementById(targetId);
     if (target) {
       target.scrollIntoView({ 
@@ -18,7 +27,7 @@ const Navbar: React.FC<NavbarProps> = ({ className }) => {
   };
 
   return (
-    <header className={`navbar ${className || ''}`} role="banner" aria-label="Primary navigation">
+    <header className={`navbar ${atCollaboration ? 'navbar--top' : ''} ${className || ''}`.trim()} role="banner" aria-label="Primary navigation">
       <nav className="navbar__pill" aria-label="Primary">
         <ul className="navbar__menu">
           <li>

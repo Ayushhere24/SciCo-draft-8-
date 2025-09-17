@@ -12,11 +12,18 @@
 
 .collaboration-section {
   position: relative;
-  height: 100vh;
+  /* Fill viewport below navbar but allow content to expand if needed */
+  min-height: calc(100vh - var(--nav-h));
   background: #000000;
   color: #ffffff;
   padding: clamp(20px, 3vw, 40px) 0;
-  overflow: hidden;
+  /* Keep normal top padding; anchor offset handles navbar overlap */
+  padding-top: clamp(20px, 3vw, 40px);
+  /* Ensure anchor navigation accounts for the fixed navbar */
+  scroll-margin-top: var(--nav-h);
+  box-sizing: border-box;
+  /* Allow content (e.g., paragraph) to remain readable */
+  overflow: visible;
   display: flex;
   flex-direction: column;
 }
@@ -101,7 +108,8 @@
 .collaboration-infinite-track {
   overflow: hidden;
   position: relative;
-  height: clamp(120px, 12vw, 140px);
+  /* Slightly increased to make brand 1 & 2 strips a bit larger */
+  height: clamp(128px, 13vw, 152px);
   width: 100%;
   /* Add mask for smooth edge fade */
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
@@ -136,7 +144,7 @@
   width: 50%; /* Each image takes half the container width */
   object-fit: contain;
   /* Scale to show approximately 8 logos at a time */
-  transform: scale3d(1.1, 1.1, 1);
+  transform: scale3d(1.12, 1.12, 1);
   border-radius: 12px;
   background: radial-gradient(120% 120% at 30% 0%, rgba(70,230,230,0.06) 0%, rgba(0,0,0,0) 45%);
   box-shadow:
@@ -151,7 +159,7 @@
 }
 
 .collaboration-infinite-image:hover {
-  transform: scale3d(1.15, 1.15, 1) translate3d(0, -1px, 0);
+  transform: scale3d(1.18, 1.18, 1) translate3d(0, -1px, 0);
   box-shadow:
     0 14px 36px rgba(0,0,0,0.55),
     0 0 24px rgba(70,230,230,0.18);
@@ -350,7 +358,7 @@
 /* Large Desktop (1200px+) - Full 8 logos visible */
 @media (min-width: 1200px) {
   .collaboration-infinite-image {
-    transform: scale3d(1.1, 1.1, 1);
+    transform: scale3d(1.12, 1.12, 1);
   }
 }
 
@@ -361,11 +369,12 @@
   }
   
   .collaboration-infinite-image {
-    transform: scale3d(1.05, 1.05, 1);
+    transform: scale3d(1.08, 1.08, 1);
   }
   
   .collaboration-infinite-track {
-    height: clamp(110px, 11vw, 130px);
+    /* Slight bump for medium desktops */
+    height: clamp(118px, 12vw, 142px);
   }
 }
 
@@ -376,7 +385,7 @@
   }
   
   .collaboration-infinite-image {
-    transform: scale3d(0.95, 0.95, 1);
+    transform: scale3d(0.98, 0.98, 1);
   }
   
   .collaboration-infinite-track {
@@ -411,11 +420,12 @@
 /* Tablet Portrait (600px - 767px) - 5-6 logos visible */
 @media (max-width: 767px) and (min-width: 600px) {
   .collaboration-infinite-image {
-    transform: scale3d(0.85, 0.85, 1);
+    transform: scale3d(0.88, 0.88, 1);
   }
   
   .collaboration-infinite-track {
-    height: clamp(90px, 9vw, 110px);
+    /* Slight bump on tablet portrait */
+    height: clamp(96px, 10vw, 120px);
   }
   
   .collaboration-slides {
@@ -446,11 +456,11 @@
 /* Mobile Landscape (480px - 599px) - 4-5 logos visible */
 @media (max-width: 599px) and (min-width: 480px) {
   .collaboration-infinite-image {
-    transform: scale3d(0.75, 0.75, 1);
+    transform: scale3d(0.78, 0.78, 1);
   }
   
   .collaboration-infinite-track {
-    height: clamp(80px, 8vw, 100px);
+    height: clamp(86px, 9vw, 110px);
   }
   
   .collaboration-slides {
@@ -484,11 +494,11 @@
 /* Mobile Portrait (320px - 479px) - 3-4 logos visible */
 @media (max-width: 479px) {
   .collaboration-infinite-image {
-    transform: scale3d(0.65, 0.65, 1);
+    transform: scale3d(0.68, 0.68, 1);
   }
   
   .collaboration-infinite-track {
-    height: clamp(70px, 7vw, 90px);
+    height: clamp(76px, 8vw, 100px);
   }
   
   .collaboration-slides {
@@ -515,11 +525,11 @@
 /* Extra Small Mobile (below 320px) - Minimum viable layout */
 @media (max-width: 319px) {
   .collaboration-infinite-image {
-    transform: scale3d(0.6, 0.6, 1);
+    transform: scale3d(0.63, 0.63, 1);
   }
   
   .collaboration-infinite-track {
-    height: clamp(60px, 6vw, 80px);
+    height: clamp(66px, 7vw, 88px);
   }
   
   .collaboration-container {

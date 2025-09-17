@@ -32,6 +32,17 @@
     0 0 20px rgba(70, 230, 230, 0.2);
 }
 
+/* Collaboration view: pin navbar to very top without changing pill layout */
+.navbar.navbar--top {
+  top: 0;
+  left: 0;
+  right: 0;
+  transform: none;
+  width: 100%;
+  max-width: none;
+  z-index: 1000;
+}
+
 .navbar__menu {
   list-style: none;
   margin: 0;
